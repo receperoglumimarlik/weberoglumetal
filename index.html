@@ -22,7 +22,7 @@
 :root{color-scheme:light;--bg:#fff;--soft:#f3f3f2;--ink:#0c0c0c;--mut:#5d5d5d;--line:#dcdcda;--ok:#25d366}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh,64px) + 8px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
 h1{font-size:clamp(36px,5.4vw,72px);max-width:15ch}
@@ -173,7 +173,7 @@ textarea{min-height:80px;resize:vertical}
 /* footer */
 /* contact map */
 .ct{background:#050505;color:#f2f2f2;--cl:#262626;--cm:#8c8c8c;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-.ct-intro{padding:clamp(64px,10vw,130px) max(5vw,16px) 24px}
+.ct-intro{padding:max(clamp(64px,10vw,130px),calc(var(--navh,64px) + 36px)) max(5vw,16px) 24px}
 .ct-intro .lab{color:var(--cm)}
 .ct-intro .lead{color:var(--cm)}
 .ct-hint{display:inline-flex;gap:10px;align-items:center;margin-top:26px;color:var(--cm);font:13px var(--mono)}
