@@ -181,6 +181,8 @@ textarea{min-height:80px;resize:vertical}
 @keyframes ctsc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:bottom}}
 .ct-track{height:300vh;position:relative}
 .ct-telm{display:none}
+@media(max-width:820px){.ct-track{height:220vh}}
+html{background:#050505;overflow-x:clip;overscroll-behavior:none}body{overscroll-behavior:none;touch-action:pan-y pinch-zoom}
 .ct-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:8px;max-width:1400px;margin:0 auto;padding:24px max(2vw,12px)}
 .ct-wrap{position:relative;grid-column:2;border-radius:20px;overflow:hidden;background:#050505;border:1px solid var(--cl)}
 #ct-map{position:absolute;inset:0;width:100%;height:100%;display:block;filter:grayscale(1)}
@@ -1696,7 +1698,7 @@ const zOfR=R=>Math.log2(R*2*Math.PI*Math.cos(LAT*R2D)/512),RofZ=z=>512*Math.pow(
 let world,borders;
 function size(){const r=wrap.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;}
 new ResizeObserver(()=>{size();}).observe(wrap);
-function prog(){const r=track.getBoundingClientRect();return Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));}
+function prog(){const r=track.getBoundingClientRect(),a=innerHeight*.6,span=(r.height-innerHeight)*.75+a;return Math.max(0,Math.min(1,(a-r.top)/span));}
 addEventListener('scroll',()=>{target=prog();},{passive:true});
 const st=(a)=>`rgba(${CY},${a})`;
 
