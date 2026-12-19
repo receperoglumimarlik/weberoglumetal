@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Türkmen Çorap · Recep Eroğlu Mimarlık</title>
+<meta name="claude:search" content="Kaydırdıkça açılan interaktif bir çelik yapı sunumu. Üç boyutlu statik model sırasıyla temel plakalarını, kolonları, asma katı, merdiveni, çatı kirişlerini, aşık ve çaprazları ve bağlantı detaylarını öne çıkarır; kenarda her parçanın ne olduğu yazar. Siyah-beyaz, yumuşak renkli, scrollytelling tarzında, Recep Eroğlu Mimarlık logolu bir mimari proje sunumu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f2ef,#111111);--ink:light-dark(#141414,#efeeea);--mute:light-dark(#6f6e6a,#9a9893);--line:light-dark(#d9d7d2,#2a2a2a);--card:light-dark(rgba(243,242,239,.82),rgba(17,17,17,.8))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:500;letter-spacing:-.025em;line-height:1.05;margin:0}
+p{margin:0}
+.mk{display:inline-block;background:currentColor;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;z-index:0}
+#stage canvas{display:block;width:100%;height:100%}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:4}
+.lb{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .5s;will-change:transform}
+.lb i{width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--bg) 70%,transparent);flex:none}
+.lb span{border-top:1px solid var(--ink);padding:3px 0 0 6px;margin-left:-2px;width:auto}
+.lb b{font-weight:500}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,36px);font-size:14px}
+header strong{font-weight:600;display:flex;align-items:center;gap:10px}header .mk{width:26px;height:26px}
+header nav{color:var(--mute)}
+#bar{position:fixed;top:0;left:0;height:2px;background:var(--ink);width:0;z-index:6}
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:4;pointer-events:none;transition:opacity .8s}
+#load div{display:grid;justify-items:center;gap:18px}#load .mk{width:64px;height:64px;animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}#load p{font-size:14px;color:var(--mute)}
+</style>
+<div id="stage"></div>
+<div id="labels"></div>
+<div id="bar"></div>
+<header><strong><span class="mk"></span><span id="firm">Recep Eroğlu Mimarlık</span></strong><nav id="pname"></nav></header>
+<div id="load"><div><span class="mk"></span><p id="lt">Model yükleniyor…</p></div></div>
+
+<style>
+main{position:relative;z-index:2;pointer-events:none}
+.sec{min-height:100vh;display:flex;align-items:center;padding:90px clamp(16px,4vw,56px)}
+.box{pointer-events:auto;width:min(420px,100%);background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:26px 26px 24px;border-radius:4px}
+.box .k{font-size:13px;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.box .k i{width:10px;height:10px;border-radius:50%}
+.box h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:16px}
+.box p{color:var(--ink);opacity:.82;font-size:16px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.figs b{display:block;font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.figs small{font-size:13px;color:var(--mute)}
+.hero .box{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;width:min(560px,100%)}
+.hero h1{font-size:clamp(44px,6.4vw,92px);margin-bottom:22px}
+.hint{margin-top:26px;font-size:13px;color:var(--mute)}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}.brand .mk{width:46px;height:46px}.brand b{font-size:19px;font-weight:600;line-height:1.2}.brand small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}.foot a{color:var(--ink)}
+.btn{display:inline-block;margin-top:22px;padding:13px 20px;min-height:44px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 15px "Inter Tight",sans-serif;border-radius:999px;cursor:pointer}
+.btn.o{text-decoration:none;background:none;color:var(--ink);margin-left:8px}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:760px){.sec{align-items:flex-end;padding-bottom:28px}.hero{align-items:center}.box{padding:20px}.figs b{font-size:23px}}
+</style>
+<main id="main"></main>
+
+<style>
+#legend{position:fixed;right:clamp(16px,2.6vw,36px);bottom:24px;z-index:3;display:flex;flex-direction:column;gap:2px;font-size:13px}
+#legend button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;justify-content:flex-end;padding:3px 0;min-height:24px;color:var(--mute);transition:color .3s}
+#legend button i{width:9px;height:9px;border-radius:50%;opacity:.45;transition:opacity .3s,transform .3s}
+#legend button.on{color:var(--ink)}
+#legend button.on i{opacity:1;transform:scale(1.4)}
+#legend button:focus-visible{outline:1px solid var(--ink)}
+#free{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;display:none}
+@media(max-width:900px){#legend{display:none}}
+</style>
+<div id="legend"></div>
+<button class="btn" id="free">Sunuma dön</button>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+{
+// ===== PROJE BİLGİLERİ — yeni sunumda yalnızca bu blok, S dizisi ve model.txt değişir =====
+const P={firma:'Recep Eroğlu Mimarlık',alt:'Mimarlık · Mühendislik · Çelik Yapı',proje:'Türkmen Çorap',tur:'çelik statik model',instagram:'receperoglumimarlik'};
+const C={temel:['Temel ve taban plakaları','#c9b8a6'],kolon:['Kolonlar','#8fa8c8'],asmakat_ana:['Asma kat ana kirişleri','#9cc3b0'],asmakat_tali:['Asma kat tali kirişleri','#bcd8a8'],merdiven:['Merdiven','#e0b8a0'],cati_kirisi:['Çatı kirişleri','#b9a9d6'],asik:['Aşıklar','#d8c98f'],capraz:['Çaprazlar','#e3a9b4'],baglanti:['Bağlantı detayları','#7c7c7c']};
+const ALL=Object.keys(C);
+// sections: on = highlighted categories, cam = [position, target], ex = explode, labels = [[x,y,z],'text']
+const S=[
+{hero:1,on:ALL,cam:[[62,30,58],[0,3.8,0]],h:'Türkmen Çorap çelik yapı',p:'Kolon, kiriş, asma kat ve çatı sisteminden oluşan çelik taşıyıcı sistem. Aşağı kaydırdıkça yapı parça parça açılır ve kenarda her elemanın ne iş gördüğü yazar.',f:[['46,7 m','bina boyu'],['29,5 m','bina eni'],['+9,05','mahya kotu'],['48','kolon']]},
+{on:['temel'],cam:[[-13.5,4.2,24],[-21.5,0.6,12.4]],h:'Taban plakası ve ankrajlar',p:'Her kolon, betona ankraj bulonlarıyla bağlanan çelik bir taban plakasına oturur. Kolondan gelen düşey yük ve devrilme etkisi buradan temele aktarılır. Plakalar ±0,00 ile +0,50 arasındadır.',f:[['48','kolon ayağı'],['+0,50','plaka üst kotu']],L:[[[-23.25,0.45,14.6],'Taban plakası'],[[-23.25,0.1,8.75],'Ankraj bulonları']]},
+{on:['kolon'],cam:[[46,17,44],[0,3.4,0]],h:'Kolonlar',p:'48 kolon, 8 aks boyunca 6 sıra halinde dizilir. Boyuna aks aralığı 6,70 m, enine aralık yaklaşık 5,90 m. Kolonlar çatıyı ve asma katı taşıyarak yükü ayaklara indirir.',f:[['6,70 m','boyuna aks aralığı'],['≈ 7,8 m','kolon boyu'],['8 × 6','aks × sıra']],L:[[[3.35,5.2,14.6],'Kolon'],[[16.55,4.2,14.6],'Aks aralığı 6,70 m']]},
+{on:['asmakat_ana'],cam:[[12,25,40],[0,3.4,0]],h:'Asma kat ana kirişleri',p:'Ana kirişler +3,90 kotunda kolondan kolona uzanır ve asma katın iskeletini kurar. Tali kirişlerden gelen yükü toplayıp kolonlara verir.',f:[['+3,92','asma kat kotu'],['5,6–6,7 m','kiriş açıklığı']],L:[[[3.35,3.9,8.9],'Ana kiriş'],[[16.55,3.9,2.9],'Kolona bağlantı']]},
+{on:['asmakat_tali','asmakat_ana'],cam:[[4,17,26],[0,3.4,1]],h:'Asma kat tali kirişleri',p:'Tali kirişler ana kirişlerin arasına yaklaşık 1,00 m arayla dizilir ve döşemeyi taşır. Boyları 6,38 m; kolon aks aralığını boydan boya geçer.',f:[['≈ 1,00 m','kiriş aralığı'],['6,38 m','tali kiriş boyu']],L:[[[0,3.92,4.5],'Tali kirişler · 1,00 m ara'],[[-10,3.92,-5],'Döşeme bu kirişlere oturur']]},
+{on:['merdiven'],cam:[[-5,7,22],[-17,1.9,6.6]],h:'Merdiven',p:'Çelik merdiven zeminden asma kata çıkışı sağlar. Basamaklar iki yan limona taşıtılır, limonlar alt uçta zemine, üst uçta asma kat kirişine bağlanır.',f:[['±0,00','başlangıç'],['+3,92','varış']],L:[[[-18,2.1,6.6],'Limon ve basamaklar'],[[-17.5,3.9,8.7],'Asma kat varışı']]},
+{on:['cati_kirisi'],cam:[[52,12,22],[0,6.4,0]],h:'Çatı kirişleri',p:'Beşik çatı, her aksta kolonlara bağlanan eğimli çatı kirişleriyle kurulur. Kirişler saçaktan mahyaya yükselir; çatı yükünü ve rüzgârı kolonlara aktarır.',f:[['≈ +6,60','saçak kotu'],['+9,05','mahya kotu'],['8','çatı aksı']],L:[[[3.35,9.0,0],'Mahya +9,05'],[[23.25,6.75,13.6],'Saçak ≈ +6,60']]},
+{on:['asik','capraz'],cam:[[28,50,52],[0,6,0]],h:'Aşıklar ve çaprazlar',p:'Aşıklar çatı kirişlerinin üzerinde boyuna yönde uzanır ve çatı kaplamasını taşır. Çaprazlar çatı ve duvar düzleminde yapıyı rüzgâr ve yatay yüklere karşı sabitler.',f:[['6,70 m','aşık açıklığı'],['X','çatı stabilite çaprazı']],L:[[[-3.35,8.5,-4.5],'Aşık'],[[-20,7.6,-11.5],'Stabilite çaprazı']]},
+{on:['baglanti','kolon','cati_kirisi'],cam:[[-7,9.5,27],[-16.5,5.6,13.5]],h:'Bağlantı detayları',p:'Modelde 25.000’i aşan küçük parça var: alın levhaları, guse levhaları, cıvata ve somunlar. Kolon–kiriş birleşimi gibi düğümler yükün bir elemandan ötekine güvenle geçtiği yerlerdir.',f:[['25.000+','bağlantı parçası'],['M-cıvata','alın levhası birleşimi']],L:[[[-16.55,6.95,14.55],'Kolon–çatı kirişi birleşimi'],[[-16.55,3.85,14.55],'Asma kat kirişi bağlantısı']]},
+{on:ALL,ex:1,cam:[[72,44,66],[0,10.5,0]],h:'Katman katman',p:'Taşıyıcı sistemin bütün katmanları ayrık halde: temel ve kolonlar en altta, üstünde asma kat, en üstte çatı kirişleri, aşıklar ve çaprazlar.',f:[['9','eleman grubu'],['1,1 M','üçgenli model']]},
+{on:ALL,end:1,cam:[[-50,26,60],[0,3.8,0]],h:'Bütün sistem',p:'Modeli kendiniz döndürüp yakınlaştırabilirsiniz. Sağdaki listeden bir gruba tıklarsanız sunum o bölüme gider.',f:[]}
+];
+const $=s=>document.querySelector(s);
+$('#pname').textContent=P.proje+' · '+P.tur;$('#firm').textContent=P.firma;document.title=P.proje+' · '+P.firma;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('#main').innerHTML=S.map((s,i)=>`<section class="sec${s.hero?' hero':''}" id="s${i}"><div class="box">${s.hero?`<div class="brand"><span class="mk"></span><div><b>${P.firma}</b><small>${P.alt}</small></div></div><h1>${s.h}</h1>`:`<div class="k">${s.on.length<ALL.length?s.on.map(c=>`<i style="background:${C[c][1]}"></i>`).join('')+C[s.on[0]][0]:'Tüm sistem'}</div><h2>${s.h}</h2>`}<p>${s.p}</p>${s.f.length?`<div class="figs">${s.f.map(f=>`<div><b>${f[0]}</b><small>${f[1]}</small></div>`).join('')}</div>`:''}${s.hero?'<div class="hint">Aşağı kaydırın ↓</div>':''}${s.end?`<button class="btn" id="go">Serbest incele</button><a class="btn o" href="#s0">Başa dön</a><div class="foot"><div class="brand" style="margin:0 0 10px"><span class="mk" style="width:34px;height:34px"></span><div><b style="font-size:16px">${P.firma}</b><small>${P.alt}</small></div></div>Instagram: <a href="https://instagram.com/${P.instagram}">@${P.instagram}</a></div>`:''}</div></section>`).join('');
+$('#legend').innerHTML=ALL.map(c=>`<button data-c="${c}">${C[c][0]}<i style="background:${C[c][1]}"></i></button>`).join('');
+$('#legend').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=S.findIndex(s=>s.on[0]===b.dataset.c&&s.on.length<ALL.length);if(i>=0)document.getElementById('s'+i).scrollIntoView()};
+// labels
+const LBL=[];S.forEach((s,i)=>(s.L||[]).forEach(([p,t])=>{const d=document.createElement('div');d.className='lb';d.innerHTML=`<i></i><span><b>${esc(t)}</b></span>`;$('#labels').appendChild(d);LBL.push({d,p:new THREE.Vector3(...p),i})}));
+
+// three
+const stage=$('#stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(R.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,1,0.1,500);
+scene.add(new THREE.HemisphereLight(0xffffff,0x9a9890,1.6));
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(30,50,25);scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffffff,.5);fill.position.set(-30,20,-20);scene.add(fill);
+const dark=()=>document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+const ghost=()=>new THREE.Color(dark()?0x3a3a3a:0xc6c4bf);
+// floor
+const grid=new THREE.GridHelper(120,60,0x000000,0x000000);grid.material.transparent=true;grid.material.opacity=.06;scene.add(grid);
+const ctrl=new OrbitControls(cam,R.domElement);ctrl.enabled=false;ctrl.enableDamping=true;ctrl.target.set(0,4,0);
+const M={};let ready=false;
+const EX={temel:0,kolon:0,merdiven:0,baglanti:0,asmakat_ana:2.5,asmakat_tali:5,cati_kirisi:9,asik:12,capraz:15};
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h);cam.aspect=w/h;
+ if(w>900)cam.setViewOffset(w,h,-w*.12,0,w,h);else cam.setViewOffset(w,h,0,h*.14,w,h);cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+const ld=new GLTFLoader();ld.setMeshoptDecoder(MeshoptDecoder);
+(async()=>{try{const r=await fetch('model.txt');const tot=+r.headers.get('content-length')||0;const rd=r.body.getReader();const ch=[];let n=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('#lt').textContent=`Model yükleniyor… ${(n*0.75/1048576).toFixed(1)} / 7,8 MB`}
+ const txt=new TextDecoder().decode(await new Blob(ch).arrayBuffer());const bin=Uint8Array.from(atob(txt),c=>c.charCodeAt(0));
+ ld.parse(bin.buffer,'',g=>{
+ g.scene.traverse(o=>{if(o.isMesh){const n=o.name||o.parent.name;const k=ALL.find(c=>n.startsWith(c))||'baglanti';
+  o.material=new THREE.MeshStandardMaterial({color:new THREE.Color(C[k][1]),roughness:.55,metalness:.15,transparent:true,side:THREE.DoubleSide});
+  (M[k]=M[k]||[]).push(o);o.userData={k,a:1,c:o.material.color.clone(),y0:o.position.y}}});
+ scene.add(g.scene);ready=true;$('#load').style.opacity=0;
+},()=>{$('#lt').textContent='Model yüklenemedi.'})}catch(e){$('#lt').textContent='Model yüklenemedi.'}})();
+
+// scroll state
+let free=false;
+const ss=t=>t*t*(3-2*t);
+const vA=new THREE.Vector3(),vB=new THREE.Vector3(),tA=new THREE.Vector3(),tB=new THREE.Vector3();
+const curP=new THREE.Vector3(...S[0].cam[0]),curT=new THREE.Vector3(...S[0].cam[1]);
+let pos=0;
+function onScroll(){const h=innerHeight;pos=Math.min(S.length-1,Math.max(0,scrollY/h));
+ const max=document.documentElement.scrollHeight-h;$('#bar').style.width=(max>0?scrollY/max*100:0)+'%'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#go').onclick=()=>{free=true;ctrl.enabled=true;ctrl.target.copy(curT);$('#main').style.visibility='hidden';$('#free').style.display='block';LBL.forEach(l=>l.d.style.opacity=0)};
+$('#free').onclick=()=>{free=false;ctrl.enabled=false;$('#main').style.visibility='';$('#free').style.display='none'};
+let auto=0;const clk=new THREE.Clock();
+function tick(){
+ const dt=Math.min(clk.getDelta(),.05);auto+=dt;
+ const i=Math.floor(pos),t=ss(pos-i),a=S[i],b=S[Math.min(i+1,S.length-1)];
+ const act=S[Math.round(pos)];
+ if(!free){
+  vA.set(...a.cam[0]);vB.set(...b.cam[0]);tA.set(...a.cam[1]);tB.set(...b.cam[1]);
+  vA.lerp(vB,t);tA.lerp(tB,t);
+  if(pos<.5){const r=Math.sin(auto*.12)*.18;vA.applyAxisAngle(new THREE.Vector3(0,1,0),r)}
+  const k=1-Math.pow(.002,dt);curP.lerp(vA,k);curT.lerp(tA,k);cam.position.copy(curP);cam.lookAt(curT);
+ }else ctrl.update();
+ const exT=(a.ex?1-t:0)+(b.ex?t:0);
+ const g=ghost();
+ for(const k in M){const on=free||act.on.includes(k);const hero=!free&&act.on.length===ALL.length;
+  for(const o of M[k]){const u=o.userData,m=o.material;
+   const ta=on?1:(k==='baglanti'?0.03:0.1);u.a+= (ta-u.a)*Math.min(1,dt*5);
+   m.opacity=u.a;m.depthWrite=u.a>.6;
+   const tc=on?(hero&&!act.ex&&!free?g.clone().lerp(u.c,.55):u.c):g;m.color.lerp(tc,Math.min(1,dt*5));
+   o.position.y=u.y0+(EX[k]||0)*exT;}}
+ // labels
+ cam.updateMatrixWorld();
+ const w=innerWidth,h=innerHeight;
+ for(const l of LBL){const show=!free&&ready&&Math.abs(pos-l.i)<.35;l.d.style.opacity=show?1:0;
+  if(show){const p=l.p.clone().project(cam);l.d.style.transform=`translate(${(p.x+1)/2*w-4}px,${(1-p.y)/2*h-6}px)`}}
+ document.querySelectorAll('#legend button').forEach(bt=>bt.classList.toggle('on',act.on.includes(bt.dataset.c)&&act.on.length<ALL.length||act.on.length===ALL.length));
+ grid.material.color.set(dark()?0xffffff:0x000000);
+ R.render(scene,cam);requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
