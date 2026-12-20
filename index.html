@@ -1532,12 +1532,11 @@ async function cartPDF(){
   const jpgs=pages.map((rs,pi)=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');{const T=window.emT||(s=>s),f=x.fillText.bind(x),mt=x.measureText.bind(x);x.fillText=(t,...a)=>f(T(String(t)),...a);x.measureText=t=>mt(T(String(t)))}
     x.fillStyle='#fff';x.fillRect(0,0,W,H);
     /* filigran */
-    x.save();x.globalAlpha=.045;x.translate(W/2-286*1.25,H/2-292*1.25+60);x.scale(1.25,1.25);x.fillStyle='#000';x.fill(mark);x.restore();
-    x.save();x.globalAlpha=.035;x.translate(W/2,H/2+60);x.rotate(-Math.PI/6);x.fillStyle='#000';x.font=`700 120px ${F}`;x.textAlign='center';x.fillText('EROĞLU METAL',0,40);x.restore();
+    x.save();x.globalAlpha=.045;x.translate(W/2-286*.9375,H/2-292*.9375+60);x.scale(.9375,.9375);x.fillStyle='#000';x.fill(mark);x.restore();
     /* başlık */
     x.save();x.translate(M,M);x.scale(.11,.11);x.fillStyle='#111';x.fill(mark);x.restore();
     x.fillStyle='#111';x.font=`800 34px ${F}`;x.textBaseline='alphabetic';x.fillText('EROĞLU',M+82,M+42);const w1=x.measureText('EROĞLU ').width;x.font=`400 34px ${F}`;x.fillText('METAL A.Ş.',M+82+w1,M+42);
-    x.font=`400 19px ${F}`;x.fillStyle='#6e6e73';x.fillText('Demir Çelik Satışı · Çelik Proje ve Uygulama · Yunus Emre Mah. 378. Sk. No:50/9, Esenyurt / İstanbul',M+82,M+70);
+    x.font=`400 19px ${F}`;x.fillStyle='#6e6e73';x.fillText('Demir Çelik Satışı · Çelik Proje ve Uygulama',M+82,M+70);
     x.textAlign='right';x.fillStyle='#111';x.font=`700 26px ${F}`;x.fillText('Malzeme Teklif Talebi',W-M,M+30);x.font=`400 19px ${F}`;x.fillStyle='#6e6e73';x.fillText(`${no} · ${ds}`,W-M,M+58);x.fillText(`Sayfa ${pi+1} / ${pages.length}`,W-M,M+84);x.textAlign='left';
     x.fillStyle='#111';x.fillRect(M,M+110,W-2*M,3);
     let y=M+150;
