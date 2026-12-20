@@ -974,6 +974,7 @@ img.in,video.in{animation:fiIn .7s cubic-bezier(.2,.7,.2,1) both}
 nav .cartbtn{min-height:36px;height:36px;gap:6px;padding:0 10px;font-size:13px;box-sizing:border-box}nav .cartbtn svg{width:16px;height:16px}nav .cartbtn em{min-width:18px;height:18px;border-radius:9px;font-size:11px;padding:0 5px}nav .lang-t{height:36px;box-sizing:border-box}
 .lt-m{display:none}@media(max-width:640px){.lt-m{display:none!important}nav .lang-t:not(.lt-m){display:inline-flex;margin-left:auto;padding:0 10px;font-size:12px;gap:2px;align-self:center}nav .cartbtn{margin-left:8px!important;padding:0 9px!important}nav .in{column-gap:0!important}nav .lang-t:not(.lt-m){padding:0 9px}}@media(max-width:380px){nav .logo{zoom:.86}}
 </style>
+<script>window.TH=s=>/^img\/[^/]+\.webp$/.test(s)?s.replace('img/','img/t/'):s;</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="em-mark" viewBox="0 0 572 585"><g fill="currentColor"><path d="M0 0H572V138H0Z M0 196H482V317H132V384H0Z M0 442H572V585H0Z"/></g></symbol></svg>
@@ -1355,7 +1356,7 @@ $('#works').innerHTML=P.map((p,i)=>{
   <button type="button" class="btn tc3d-rot">Modeli çevir</button><a class="btn tc3d-b" href="${p.url}" target="_blank" rel="noopener">Detaylı 3B sunum <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><small class="tc3d-n">Şematik model, bina ölçülerine göre</small></div></section>`;
   const sep=i>0&&P[i-1].model?`<div class="pp-sep"><div class="in"><p class="lab">Sahadan</p><h2>Uygulama projeleri</h2></div></div>`:'';
   const k=SETS.push([p.lead,...p.g].map(([src,a])=>({src,a,t:p.t})))-1;
-  return sep+`<section class="pp" aria-label="${esc(p.t)}"><div class="pp-stick"><div class="pp-img"><img src="${p.lead[0]}" alt="${esc(p.lead[1])}" loading="${i?'lazy':'eager'}"></div>${cap}</div></section><div class="pp-body"><div class="in"><p>${esc(p.d)}</p>${p.v?`<div class="pj-v">${p.v.map(([v,po,a])=>`<figure><video src="${v}" poster="${po}" muted loop playsinline preload="metadata" aria-label="${esc(a)}"></video><figcaption>${esc(a)}</figcaption></figure>`).join('')}</div>`:''}<div class="pj-g">${[p.lead,...p.g].map(([src,a],j)=>`<button type="button" data-s="${k}" data-i="${j}" aria-label="${esc(a)}"><img src="${src}" alt="${esc(a)}" loading="lazy"></button>`).join('')}</div><p class="pj-n">${p.g.length+1} fotoğraf${p.v?' · '+p.v.length+' video':''}</p></div></div>`;
+  return sep+`<section class="pp" aria-label="${esc(p.t)}"><div class="pp-stick"><div class="pp-img"><img src="${p.lead[0]}" alt="${esc(p.lead[1])}" loading="${i?'lazy':'eager'}"></div>${cap}</div></section><div class="pp-body"><div class="in"><p>${esc(p.d)}</p>${p.v?`<div class="pj-v">${p.v.map(([v,po,a])=>`<figure><video src="${v}" poster="${po}" muted loop playsinline preload="metadata" aria-label="${esc(a)}"></video><figcaption>${esc(a)}</figcaption></figure>`).join('')}</div>`:''}<div class="pj-g">${[p.lead,...p.g].map(([src,a],j)=>`<button type="button" data-s="${k}" data-i="${j}" aria-label="${esc(a)}"><img src="${TH(src)}" alt="${esc(a)}" loading="lazy" decoding="async"></button>`).join('')}</div><p class="pj-n">${p.g.length+1} fotoğraf${p.v?' · '+p.v.length+' video':''}</p></div></div>`;
 }).join('');
 /* proje videoları: görününce oynar */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.35});document.querySelectorAll('.pj-v video').forEach(v=>io.observe(v))}
@@ -1398,7 +1399,7 @@ const G={
  p2:[['img/ak-1.webp','Çelik arakat montajı','l'],['img/on-2.webp','Kafes makaslı hangar','l'],['img/adm-5.webp','Asma kat altında mağaza','l'],['img/oz-5.webp','Çift katmanlı ızgara kirişler','p'],['img/w-bc.webp','Kule bölümü','l'],['img/g-ay4.webp','Asma kat ana kirişi','p'],['img/w-sur.webp','İBB Karasurları sergi alanı','l'],['img/hero.webp','Cıvatalı düğüm noktaları','s'],['img/w-tag.webp','Çelik giriş tagı','l'],['img/s-montaj.webp','Sepetli vinçle montaj','p']]
 };
 document.querySelectorAll('[data-gal]').forEach(row=>{const L=G[row.dataset.gal];const k=SETS.push(L.map(([src,a])=>({src,a,t:'Sahadan'})))-1;
-  const one=L.map(([src,a,c],i)=>`<button type="button" class="${c}" data-s="${k}" data-i="${i}" aria-label="${esc(a)}"><img src="${src}" alt="${esc(a)}" loading="lazy"></button>`).join('');
+  const one=L.map(([src,a,c],i)=>`<button type="button" class="${c}" data-s="${k}" data-i="${i}" aria-label="${esc(a)}"><img src="${TH(src)}" alt="${esc(a)}" loading="lazy" decoding="async"></button>`).join('');
   row.innerHTML=one+one.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')});
 document.addEventListener('click',e=>{const b=e.target.closest('.gal [data-s]');if(!b)return;cs=+b.dataset.s;ci=+b.dataset.i;back=b;show();lb.classList.add('on');document.body.style.overflow='hidden';$('#lb-x').focus()});
 }
@@ -1788,7 +1789,8 @@ function draw(){
   sbar.style.width=Math.min(200,mm/mpp)+'px';stxt.textContent=mm>=1000?(mm/1000).toLocaleString('tr-TR')+' km':mm+' m';
   let s=0;marks.forEach((v,i)=>{if(z>=v)s=i});steps.forEach((li,i)=>li.classList.toggle('on',i===s));
 }
-function loop(){cur+=(target-cur)*(reduce?1:.08);if(Math.abs(target-cur)<1e-4)cur=target;draw();requestAnimationFrame(loop);}
+let mVis=true;try{new IntersectionObserver(es=>{mVis=es[0].isIntersecting}).observe(track)}catch(e){}
+function loop(){if(mVis){cur+=(target-cur)*(reduce?1:.08);if(Math.abs(target-cur)<1e-4)cur=target;draw()}else last=performance.now();requestAnimationFrame(loop);}
 fetch('map/geo.json').then(r=>r.json()).then(d=>{
   G=d;const mp=a=>({type:'MultiPolygon',coordinates:a});
   world=mp(d.worldLand);
