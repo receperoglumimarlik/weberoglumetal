@@ -1173,7 +1173,7 @@ body.lb-open nav,body.lb-open .wa,body.lb-open .cbar{visibility:hidden}
 </main>
 <main data-view="malzeme" hidden>
 <header class="mz-top" id="malzeme">
-  <div class="bg" aria-hidden="true"><img data-par class="mz-bg" src="brand/f-cephe.webp" alt=""></div>
+  <div class="bg" aria-hidden="true"><img data-par class="mz-bg" src="brand/f-cephe.webp" alt="" loading="lazy"></div>
   <div class="in">
     <p class="lab">Demir Çelik Satışı</p>
     <h1>Malzeme</h1>
@@ -1254,9 +1254,9 @@ body.lb-open nav,body.lb-open .wa,body.lb-open .cbar{visibility:hidden}
       </div>
       <div class="ct-wrap" id="ct-wrap">
         <canvas id="ct-map" aria-label="Teknik çizim tarzında, dönen dünyadan Esenyurt Yunus Emre Mahallesi konumuna yaklaşan harita"></canvas>
-        <div class="ct-hud ct-tl" id="ct-hl"></div>
+        <div class="ct-hud ct-tl" id="ct-hl" data-no-i18n><span class="k">ENL</span> <b></b><br><span class="k">BOY</span> <b></b><br>ZOOM <b></b><br><span class="k">İRTİFA</span> <b></b></div>
         <div class="ct-hud ct-tr">EROĞLU METAL A.Ş.<br>KONUM / İLETİŞİM</div>
-        <div class="ct-hud ct-br"><span class="ct-sbar" id="ct-sbar"></span><span id="ct-stxt"></span></div>
+        <div class="ct-hud ct-br"><span class="ct-sbar" id="ct-sbar"></span><span id="ct-stxt" data-no-i18n></span></div>
         <div class="ct-hud ct-bl"><a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener">© Mapbox</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
         <div class="ct-tag" id="ct-tag"><b>EROĞLU METAL</b>YUNUS EMRE MAH. · ESENYURT</div>
         <div class="ct-load" id="ct-load">HARİTA YÜKLENİYOR…</div>
@@ -1354,7 +1354,7 @@ body.lb-open nav,body.lb-open .wa,body.lb-open .cbar{visibility:hidden}
 
 <script>
 {const it=document.getElementById('intro');if(sessionStorage&&(()=>{try{return sessionStorage.getItem('em-i')}catch(e){return 0}})()){it.remove()}else{it.classList.add('play');let done=0;const fin=()=>{if(done)return;done=1;it.classList.add('out');try{sessionStorage.setItem('em-i',1)}catch(e){}setTimeout(()=>it.remove(),700)};
- requestAnimationFrame(()=>requestAnimationFrame(()=>{const t0=performance.now();const end=()=>setTimeout(fin,Math.max(0,1600-(performance.now()-t0)));if(document.readyState==='complete')end();else addEventListener('load',end,{once:true});setTimeout(fin,4000)}))}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{setTimeout(fin,1000)}))}}
 </script>
 <script>
 {
@@ -1452,7 +1452,8 @@ const svc=[
   ['03','Sevk ve montaj','Vinçli araçla sevkiyat, sahada montaj.','img/s-sevk.webp','Fabrikaya vinçle çelik kiriş montajı'],
   ['04','Tamamlama','Trapez sac döşeme, beton ve sonraki işler aynı ekiple.','img/s-doseme.webp','Trapez sac ve hasırlı döşeme'],
 ];
-$('#svc').innerHTML=svc.map(([n,t,d,src,a],i)=>`<div class="svc-c"><img src="${src}" alt="${a}" loading="lazy"><canvas class="svc-3d" id="${['svc3','svc3b','svc3c','svc3d'][i]}" aria-hidden="true"></canvas><small>${n}</small><b>${t}</b><p>${d}</p></div>`).join('');
+$('#svc').innerHTML=svc.map(([n,t,d,src,a],i)=>`<div class="svc-c"><img data-src="${src}" alt="${a}" loading="lazy"><canvas class="svc-3d" id="${['svc3','svc3b','svc3c','svc3d'][i]}" aria-hidden="true"></canvas><small>${n}</small><b>${t}</b><p>${d}</p></div>`).join('');
+setTimeout(()=>{if(!window.__3d)document.querySelectorAll('.svc-c img[data-src]').forEach(i=>i.src=i.dataset.src)},8000);
 /* references */
 const REFS=[['Safir Ambalaj','600 ton Çelik Yapı'],['Türkmen Çorap','240 ton Çelik Bina'],['Altınşehir Kuru Gıda Hali','240 ton, 12 Dükkân Asma Kat'],['Airboss Hotel','150 ton Çelik Ek Yapı'],['İBB Karasurları Sergi Alanı','150 ton Çelik Yapı ve Merdiven'],['Akçaburgaz Çatı ve Arakat','125 ton Çelik'],['Ayışığı Tekstil','90 ton Çelik Asma Kat'],['Onsa Rafineri','85 ton, 1800 m² Hangar'],['Özyurtlar & Kullar Villa Sitesi','60 ton Çelik Giriş Tagı'],['Boy Bo Tekstil','60 ton Çelik Kat İlavesi'],['Özsezen İş Merkezi','45 ton Çelik Yangın Merdiveni'],['Sinpaş Kağıthane','20 ton Asma Kat'],['ADM Yapı No:82','20 ton Çelik Asma Kat'],['Veliköy OSB','14 ton Giriş Tagı ve Kulübe'],['Etiler Akatlar','Çelik Yangın Merdiveni'],['Bahçeşehir Göl Evleri','İroko Demir Kapı']];
 $('#refs').innerHTML=REFS.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
@@ -1746,8 +1747,6 @@ q('#c-add').addEventListener('click',()=>{if(!last||!window.addCart)return;const
 build();
 }
 </script>
-<script src="vendor/d3-array.min.js"></script>
-<script src="vendor/d3-geo.min.js"></script>
 <script>
 {
 const LV=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],Z1=17,IMG=1280,LAT=41.026184,LON=28.694713,R2D=Math.PI/180;
@@ -1758,8 +1757,10 @@ const tag=document.getElementById('ct-tag'),hl=document.getElementById('ct-hl'),
 const steps=[...document.querySelectorAll('#ct-steps li')],marks=[0,4.6,8,11,14.3];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ims=LV.map(()=>null);let G=null,W=0,H=0,dpr=1,target=0,cur=0,spin=-150,last=performance.now();
-const proj=d3.geoOrthographic().clipAngle(90).precision(.4),path=d3.geoPath(proj,ctx);
-const grat=d3.geoGraticule().step([10,10])(),gratF=d3.geoGraticule().step([2,2])();
+let proj,path,grat,gratF;
+const EN=()=>document.documentElement.lang==='en',HK=()=>EN()?['LAT','LON','ALT','N','S','E','W']:['ENL','BOY','İRTİFA','K','G','D','B'];
+const hb=[...hl.querySelectorAll('b')],hk=[...hl.querySelectorAll('.k')],hv=['','','','',''];
+const setT=(el,i,t)=>{if(hv[i]!==t){hv[i]=t;el.textContent=t}};
 const ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2;
 const sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 const zOfR=R=>Math.log2(R*2*Math.PI*Math.cos(LAT*R2D)/512),RofZ=z=>512*Math.pow(2,z)/(2*Math.PI*Math.cos(LAT*R2D));
@@ -1827,20 +1828,30 @@ function draw(){
   }else tag.style.opacity=0;
   // HUD
   const mpp=40075016*Math.cos(LAT*R2D)/(512*Math.pow(2,z)),alt=W*mpp*.71;
-  hl.innerHTML=`ENL <b>${Math.abs(cLat).toFixed(4)}° ${cLat>=0?'K':'G'}</b><br>BOY <b>${Math.abs(((cLon+540)%360)-180).toFixed(4)}° ${(((cLon+540)%360)-180)>=0?'D':'B'}</b><br>ZOOM <b>${z.toFixed(2)}</b><br>İRTİFA <b>≈ ${alt>=1000?Math.round(alt/1000).toLocaleString('tr-TR')+' km':Math.round(alt)+' m'}</b>`;
+  const K=HK(),lc=EN()?'en-US':'tr-TR',lo=((cLon+540)%360)-180;if(hk[0].textContent!==K[0])K.slice(0,3).forEach((t,i)=>hk[i].textContent=t);
+  setT(hb[0],0,`${Math.abs(cLat).toFixed(4)}° ${cLat>=0?K[3]:K[4]}`);setT(hb[1],1,`${Math.abs(lo).toFixed(4)}° ${lo>=0?K[5]:K[6]}`);setT(hb[2],2,z.toFixed(2));
+  setT(hb[3],3,'≈ '+(alt>=1000?Math.round(alt/1000).toLocaleString(lc)+' km':Math.round(alt)+' m'));
   const mm=[20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000,500000,1000000].find(v=>v/mpp>=60)||1000000;
-  sbar.style.width=Math.min(200,mm/mpp)+'px';stxt.textContent=mm>=1000?(mm/1000).toLocaleString('tr-TR')+' km':mm+' m';
+  sbar.style.width=Math.min(200,mm/mpp)+'px';setT(stxt,4,mm>=1000?(mm/1000).toLocaleString(EN()?'en-US':'tr-TR')+' km':mm+' m');
+  need(z);
   let s=0;marks.forEach((v,i)=>{if(z>=v)s=i});steps.forEach((li,i)=>li.classList.toggle('on',i===s));
 }
-let mVis=true;try{new IntersectionObserver(es=>{mVis=es[0].isIntersecting}).observe(track)}catch(e){}
-function loop(){if(mVis){cur+=(target-cur)*(reduce?1:.08);if(Math.abs(target-cur)<1e-4)cur=target;draw()}else last=performance.now();requestAnimationFrame(loop);}
-fetch('map/geo.json').then(r=>r.json()).then(d=>{
-  G=d;const mp=a=>({type:'MultiPolygon',coordinates:a});
-  world=mp(d.worldLand);
-  borders={type:'MultiLineString',coordinates:d.worldBorders};
-  size();target=cur=prog();load.textContent='';loop();
-  let n=0;LV.forEach((_,i)=>{const im=new Image();im.onload=()=>{ims[i]=im;n++;load.textContent=n<LV.length?'HARİTA '+Math.round(n/LV.length*100)+'%':''};im.src='map/z'+i+'.webp';});
-}).catch(()=>{load.textContent='HARİTA YÜKLENEMEDİ';});
+/* harita yalnız İletişim açılınca yüklenir; katmanlar yakınlaştıkça iner; döngü yalnız görünürken döner */
+const req=LV.map(()=>false);
+function need(z){for(let i=0;i<LV.length;i++)if(!req[i]&&(i<5||LV[i]<=z+1.6)){req[i]=true;const im=new Image();im.decoding='async';im.onload=()=>{ims[i]=im};im.src='map/z'+i+'.webp'}}
+let mVis=false,raf=0,booted=false;
+function loop(){raf=0;if(!mVis||!G)return;cur+=(target-cur)*(reduce?1:.08);if(Math.abs(target-cur)<1e-4)cur=target;draw();raf=requestAnimationFrame(loop)}
+const js=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+function boot(){if(booted)return;booted=true;
+  (window.d3&&d3.geoPath?Promise.resolve():js('vendor/d3-array.min.js').then(()=>js('vendor/d3-geo.min.js'))).then(()=>{
+    proj=d3.geoOrthographic().clipAngle(90).precision(.4);path=d3.geoPath(proj,ctx);grat=d3.geoGraticule().step([10,10])();gratF=d3.geoGraticule().step([2,2])();
+    return fetch('map/geo.json')}).then(r=>r.json()).then(d=>{
+    G=d;const mp=a=>({type:'MultiPolygon',coordinates:a});
+    world=mp(d.worldLand);
+    borders={type:'MultiLineString',coordinates:d.worldBorders};
+    size();target=cur=prog();load.textContent='';need(0);last=performance.now();if(mVis&&!raf)raf=requestAnimationFrame(loop);
+  }).catch(()=>{load.textContent=EN()?'MAP COULD NOT LOAD':'HARİTA YÜKLENEMEDİ'})}
+try{new IntersectionObserver(es=>{mVis=es[es.length-1].isIntersecting;if(mVis){boot();last=performance.now();if(G&&!raf)raf=requestAnimationFrame(loop)}},{rootMargin:'300px'}).observe(track)}catch(e){mVis=true;boot()}
 }
 </script>
 <script>
@@ -1930,11 +1941,18 @@ window.calcRefresh&&window.calcRefresh();
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/RoomEnvironment.js';
+window.__3d=1;
 
 const steel=()=>new THREE.MeshStandardMaterial({color:0xa4a9b0,metalness:.88,roughness:.3});
 function envFor(r){const pm=new THREE.PMREMGenerator(r);const e=pm.fromScene(new RoomEnvironment(),.04).texture;pm.dispose();return e}
 function mkRenderer(cv){const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.25;r.outputColorSpace=THREE.SRGBColorSpace;return r}
 const onVis=(el,cb)=>new IntersectionObserver(es=>cb(es[0].isIntersecting),{rootMargin:'100px'}).observe(el);
+/* sahneler ekrana yaklaşınca kurulur; döngü yalnız görünürken çalışır */
+const lazy=(el,init,m='400px')=>{if(!el)return;if(!('IntersectionObserver' in window)){init();return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();init()}},{rootMargin:m});io.observe(el)};
+const runVis=(el,frame,onChange)=>{let vis=false,raf=0;const tick=now=>{if(!vis){raf=0;return}frame(now);raf=requestAnimationFrame(tick)};
+  new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v===vis)return;vis=v;onChange&&onChange(v);if(v&&!raf)raf=requestAnimationFrame(tick)},{rootMargin:'100px'}).observe(el)};
+/* WebGL çalışmazsa hizmet kartının fotoğrafı gösterilir */
+const fb=cv=>{const im=cv&&cv.parentElement&&cv.parentElement.querySelector('img[data-src]');if(im)im.src=im.dataset.src;cv&&cv.remove()};
 
 /* ---------- 1. Hesaplayıcı: seçilen malzeme gerçek metal görünümüyle döner ---------- */
 {
@@ -1971,44 +1989,46 @@ if(cv){
     else if(id==='sc'){const w=num(v.w),t=Math.max(num(v.t),w*.012);S=new THREE.Shape(pts(rect(-w/2,-t/2,w,t)))}
     else S=new THREE.Shape(pts(rect(-20,-20,40,40)));
     S.holes=holes;return S}
+  const pvMat=steel();
   window.pvSet=(id,v,label)=>{let S;try{S=shape(id,v)}catch(e){S=new THREE.Shape(pts(rect(-20,-20,40,40)))}
     const bb=new THREE.Box2();S.getPoints().forEach(p=>bb.expandByPoint(p));const sz=bb.getSize(new THREE.Vector2()),rad=Math.max(sz.x,sz.y)/2||20;
     const L=id==='sc'?Math.max(sz.x*.8,1):rad*(id==='kk'||id==='kd'||id==='br'?4.6:3.2);
     const g=new THREE.ExtrudeGeometry(S,{depth:L,bevelEnabled:true,bevelThickness:rad*.008,bevelSize:rad*.008,bevelSegments:1,curveSegments:40});g.translate(0,0,-L/2);g.computeVertexNormals();
     if(mesh){grp.remove(mesh);mesh.geometry.dispose()}else{mesh=null}
-    mesh=new THREE.Mesh(g,steel());grp.add(mesh);
+    mesh=new THREE.Mesh(g,pvMat);grp.add(mesh);
     const d=Math.max(L,rad*2)*2.1;cam.position.set(0,d*.5,d);cam.lookAt(0,0,0);cam.near=d/100;cam.far=d*10;cam.updateProjectionMatrix();
     const el=document.getElementById('pv-l');if(el)el.textContent=label||'';render()};
   function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();render()}
   function render(){grp.rotation.set(tilt*.3,ang,0);R.render(scene,cam)}
-  function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(vis){if(!drag)ang+=dt*.5;render()}requestAnimationFrame(loop)}
-  onVis(cv,v=>vis=v);new ResizeObserver(size).observe(cv);
+  function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!drag)ang+=dt*.5;render()}
+  runVis(cv,loop,v=>{vis=v;last=performance.now()});new ResizeObserver(size).observe(cv);
   cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:ang,t:tilt};cv.setPointerCapture(e.pointerId)});
   cv.addEventListener('pointermove',e=>{if(!drag)return;ang=drag.a+(e.clientX-drag.x)*.012;tilt=Math.max(-1.2,Math.min(1.6,drag.t+(e.clientY-drag.y)*.01));render()});
   const up=()=>{drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  size();requestAnimationFrame(loop);window.calcRefresh&&window.calcRefresh();
+  size();window.calcRefresh&&window.calcRefresh();
   /* katalog kartları: tek ortak renderer, görünen kartlarda döner */
-  {const TR=mkRenderer(document.createElement('canvas'));TR.setPixelRatio(1);const PX=Math.round(Math.min(devicePixelRatio||1,2)*104);TR.setSize(PX,PX,false);
-   const ts=new THREE.Scene();ts.environment=envFor(TR);const k2=key.clone(),r2=rim.clone();ts.add(k2,r2);
-   const tc=new THREE.PerspectiveCamera(30,1,.1,5000),tm=new THREE.Mesh(new THREE.BufferGeometry(),steel());ts.add(tm);
+  {let TR=null,ts,tc,tm,nv=0,raf=0;const PX=Math.round(Math.min(devicePixelRatio||1,2)*104);
+   const init=()=>{TR=mkRenderer(document.createElement('canvas'));TR.setPixelRatio(1);TR.setSize(PX,PX,false);
+     ts=new THREE.Scene();ts.environment=envFor(TR);ts.add(key.clone(),rim.clone());
+     tc=new THREE.PerspectiveCamera(30,1,.1,5000);tm=new THREE.Mesh(new THREE.BufferGeometry(),steel());ts.add(tm)};
    const cache=new Map(),items=new Set(),red=matchMedia('(prefers-reduced-motion:reduce)').matches;
-   const io=new IntersectionObserver(es=>es.forEach(e=>{e.target._vis=e.isIntersecting}),{rootMargin:'40px'});
+   const io=new IntersectionObserver(es=>{es.forEach(e=>{const cv=e.target,was=!!cv._vis;cv._vis=e.isIntersecting;if(cv._vis!==was)nv+=cv._vis?1:-1;if(cv._vis&&!cv._p)paint(cv,.7+cv._o)});if(nv>0&&!raf&&!red)raf=requestAnimationFrame(tick)},{rootMargin:'40px'});
    const geo=(id,v)=>{const k=id+JSON.stringify(v);let o=cache.get(k);if(o)return o;let S;try{S=shape(id,v)}catch(e){S=new THREE.Shape(pts(rect(-20,-20,40,40)))}
      const bb=new THREE.Box2();S.getPoints().forEach(p=>bb.expandByPoint(p));const sz=bb.getSize(new THREE.Vector2()),rad=Math.max(sz.x,sz.y)/2||20;
      const L=id==='sc'?Math.max(sz.x*.7,1):rad*2.6;const g=new THREE.ExtrudeGeometry(S,{depth:L,bevelEnabled:false,curveSegments:32});g.translate(0,0,-L/2);g.computeVertexNormals();
      o={g,d:Math.max(L,rad*2)*2.75};cache.set(k,o);if(cache.size>80){const f=cache.keys().next().value;cache.get(f).g.dispose();cache.delete(f)}return o};
-   const paint=(cv,a)=>{const o=geo(cv.dataset.sid,JSON.parse(cv.dataset.v));tm.geometry=o.g;tc.position.set(0,o.d*.55,o.d);tc.lookAt(0,0,0);tc.near=o.d/100;tc.far=o.d*10;tc.updateProjectionMatrix();
+   const paint=(cv,a)=>{if(!TR)init();cv._p=1;const o=geo(cv.dataset.sid,JSON.parse(cv.dataset.v));tm.geometry=o.g;tc.position.set(0,o.d*.55,o.d);tc.lookAt(0,0,0);tc.near=o.d/100;tc.far=o.d*10;tc.updateProjectionMatrix();
      tm.rotation.set(.12,a,0);TR.render(ts,tc);if(cv.width!==PX){cv.width=cv.height=PX}const c=cv._c||(cv._c=cv.getContext('2d'));c.clearRect(0,0,PX,PX);c.drawImage(TR.domElement,0,0)};
-   window.pc3scan=()=>document.querySelectorAll('canvas.pc3:not([data-on])').forEach((cv,i)=>{cv.dataset.on=1;cv._o=(items.size+i)*.9;items.add(cv);io.observe(cv);paint(cv,.7+cv._o)});
-   let lt=0;const tick=now=>{if(now-lt>50&&!red){lt=now;const a=now/1000*.55;items.forEach(cv=>{if(!cv.isConnected){items.delete(cv);io.unobserve(cv);return}if(cv._vis)paint(cv,a+cv._o)})}requestAnimationFrame(tick)};
-   window.pc3scan();requestAnimationFrame(tick)}
+   window.pc3scan=()=>document.querySelectorAll('canvas.pc3:not([data-on])').forEach((cv,i)=>{cv.dataset.on=1;cv._o=(items.size+i)*.9;items.add(cv);io.observe(cv);if(TR&&cv.offsetParent)paint(cv,.7+cv._o)});
+   let lt=0;const tick=now=>{raf=0;if(now-lt>50){lt=now;const a=now/1000*.55;items.forEach(cv=>{if(!cv.isConnected){if(cv._vis){cv._vis=false;nv--}items.delete(cv);io.unobserve(cv);return}if(cv._vis)paint(cv,a+cv._o)})}if(nv>0)raf=requestAnimationFrame(tick)};
+   window.pc3scan()}
 }
 }
 
 /* ---------- 3. Projeler girişi: çelik logo kendini kurar, sürükleyerek çevrilir ---------- */
-{
+lazy(document.getElementById('pp3'),()=>{
 const cv=document.getElementById('pp3');
-if(cv){
+{
   const sec=cv.closest('.pp-top'),R=mkRenderer(cv),scene=new THREE.Scene();
   /* stüdyo ortamı: karanlık oda + şerit softboxlar, gerçek metal yansıması için */
   {const es=new THREE.Scene();es.background=new THREE.Color(0x030304);
@@ -2046,17 +2066,16 @@ if(cv){
       o.m.position.set(f.x*b,f.y*b,f.z*b+(i-1)*ex*.9);o.m.rotation.set(f.rx*b,f.ry*b,0)});
     root.rotation.y=-.32+ex*.55;root.rotation.x=.12-ex*.1;
     R.render(scene,cam)}
-  function loop(now){if(vis)frame(now);requestAnimationFrame(loop)}
-  onVis(cv,v=>{vis=v});new ResizeObserver(size).observe(cv);
+  runVis(cv,frame,v=>{vis=v});new ResizeObserver(size).observe(cv);
   addEventListener('hashchange',()=>{if(location.hash==='#projeler')t0=null});
-  size();requestAnimationFrame(loop);
+  size();
 }
-}
+});
 
 /* ---------- 4. Hizmetler: teknik çizim gibi dönen çelik çerçeve ---------- */
-{
+lazy(document.getElementById('svc3'),()=>{
 const cv=document.getElementById('svc3');
-if(cv){try{
+{try{
   const R=mkRenderer(cv);R.setClearColor(0x0d0f12,1);const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,400);
   const root=new THREE.Group();sc.add(root);
   const LW=new THREE.LineBasicMaterial({color:0xe9edf2,transparent:true,opacity:.92}),LD=new THREE.LineBasicMaterial({color:0x8fa3b8,transparent:true,opacity:.75}),LG=new THREE.LineBasicMaterial({color:0x2a3038,transparent:true,opacity:.9});
@@ -2092,10 +2111,9 @@ if(cv){try{
   function frame(now){if(t0===null)t0=now;const t=(now-t0)/1000;
     if(!red){mem.forEach(m=>{const a=Math.max(0,Math.min(1,(t-m.userData.d)/.6));m.scale.z=Math.max(.001,1-Math.pow(1-a,3))});xl.material.opacity=Math.max(0,Math.min(.75,(t-mem.length*.05)*.8));root.rotation.y=t*.12}
     R.render(sc,cam)}
-  function loop(now){if(vis)frame(now);requestAnimationFrame(loop)}
-  onVis(cv,v=>{vis=v});new ResizeObserver(size).observe(cv);size();cv.classList.add('on');requestAnimationFrame(loop);
-}catch(e){cv.remove()}}
-}
+  runVis(cv,frame,v=>{vis=v});new ResizeObserver(size).observe(cv);size();cv.classList.add('on');
+}catch(e){fb(cv)}}
+});
 
 /* ---------- 4b. Hizmetler 02–04: imalat, sevk-montaj, tamamlama (teknik çizim) ---------- */
 {
@@ -2114,14 +2132,14 @@ const kit=(cv)=>{const R=mkRenderer(cv);R.setClearColor(0x0d0f12,1);const sc=new
   let W=1,H=1,vis=false,t0=null,fitR=10,dir=new THREE.Vector3(1,.6,1),tgt=new THREE.Vector3();
   const size=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W)return;R.setSize(W,H,false);cam.aspect=W/H;const v=THREE.MathUtils.degToRad(cam.fov/2),hf=Math.atan(Math.tan(v)*cam.aspect);
     const d=fitR/Math.sin(Math.min(v,hf));cam.position.copy(dir.clone().normalize().multiplyScalar(d)).add(tgt);cam.lookAt(tgt);cam.setViewOffset(W,H,0,H*(H>W?.17:.12),W,H);cam.updateProjectionMatrix()};
-  const run=(frame)=>{const loop=now=>{if(vis){if(t0===null)t0=now;frame(red?99:(now-t0)/1000);R.render(sc,cam)}requestAnimationFrame(loop)};
-    onVis(cv,v=>{vis=v});new ResizeObserver(size).observe(cv);size();cv.classList.add('on');requestAnimationFrame(loop)};
+  const run=(frame)=>{const loop=now=>{if(t0===null)t0=now;frame(red?99:(now-t0)/1000);R.render(sc,cam)};
+    runVis(cv,loop,v=>{vis=v});new ResizeObserver(size).observe(cv);size();cv.classList.add('on')};
   return {THREE,sc,cam,root,LW,LD,LG,FILL,solid,line,iSec,lab,grid,glow,run,set:(r,d,t)=>{fitR=r;dir=d;tgt=t||tgt;size()}}};
 const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
 
 /* 02 İmalat: HEA kiriş, alın levhasında delikler açılır, dikiş kaynağı ilerler, kıvılcım saçılır */
 const s2=document.getElementById('svc3b');
-if(s2){try{const K=kit(s2),{root}=K;
+lazy(s2,()=>{try{const K=kit(s2),{root}=K;
   const L=7,h=.9,b=.9;const beam=K.solid(K.iSec(h,b,.09,.055,L));beam.rotation.y=Math.PI/2;
   for(const x of[-2.3,2.3]){const tr=new THREE.Group();root.add(tr);tr.position.set(x,-h/2,0);K.line([[-.5,-1.6,-.7],[0,0,-.7],[.5,-1.6,-.7],[0,0,-.7],[-.5,-1.6,.7],[0,0,.7],[.5,-1.6,.7],[0,0,.7],[0,0,-.7],[0,0,.7],[-.35,-1.1,-.7],[-.35,-1.1,.7],[.35,-1.1,-.7],[.35,-1.1,.7]],K.LD,tr)}
   const pl=K.solid(new THREE.BoxGeometry(.06,h+.35,b+.2));pl.position.set(L/2+.03,0,0);
@@ -2145,11 +2163,11 @@ if(s2){try{const K=kit(s2),{root}=K;
     spv.forEach((s,i)=>{if(on&&s.l<=0&&Math.random()<.25){s.p.copy(tip.position);s.v.set((Math.random()-.5)*1.6,Math.random()*1.8+.4,Math.random()*1.4+.2);s.l=.5+Math.random()*.5}
       if(s.l>0){s.l-=dt;s.v.y-=4.5*dt;s.p.addScaledVector(s.v,dt)}else s.p.set(0,-99,0);spp[i*3]=s.p.x;spp[i*3+1]=s.p.y;spp[i*3+2]=s.p.z});sg.attributes.position.needsUpdate=true;
     root.rotation.y=Math.sin(t*.25)*.18})
-}catch(e){s2.remove()}}
+}catch(e){fb(s2)}});
 
 /* 03 Sevk ve montaj: vinç, kancadaki kiriş iner, kolon başlarına oturur, cıvatalar yanar */
 const s3=document.getElementById('svc3c');
-if(s3){try{const K=kit(s3),{root}=K;
+lazy(s3,()=>{try{const K=kit(s3),{root}=K;
   K.grid(10,2,0);const CH=5,X=3.6;
   for(const x of[-X,X]){const c=K.solid(K.iSec(.45,.45,.05,.035,CH));c.rotation.x=-Math.PI/2;c.position.set(x,CH/2,0);const bp=K.solid(new THREE.BoxGeometry(.8,.06,.8));bp.position.set(x,.03,0)}
   K.line([[-X-.9,0,1.4],[X+.9,0,1.4]],K.LD);
@@ -2170,13 +2188,13 @@ if(s3){try{const K=kit(s3),{root}=K;
   K.run(t=>{const T=8,c=red?6:t%T,a=ease(c/3.6);const y=CH+.25+1.35+(1-a)*3.4,rot=(1-a)*.9;
     hook.position.set(0,y+.0,0);hook.rotation.y=rot+Math.sin(c*2.2)*(1-a)*.08;const top=new THREE.Vector3(0,y+.0,0);cg.attributes.position.setXYZ(1,0,y,0);cg.attributes.position.setXYZ(0,tipP.x,tipP.y,tipP.z);cg.attributes.position.needsUpdate=true;
     const f=c>3.7&&c<6.5?Math.sin((c-3.7)*Math.PI*1.4)**2:0;bolts.forEach(b=>{b.material.opacity=f;b.scale.setScalar(.5+f*.6)});
-    const fade=c>7.2?1-ease((c-7.2)/.6):1;hook.children.forEach(o=>o.traverse(m=>{if(m.material){m.material.transparent=true}}));
+    if(!K.tr){K.tr=1;hook.children.forEach(o=>o.traverse(m=>{if(m.material){m.material.transparent=true}}))}
     root.rotation.y=Math.sin(t*.22)*.15})
-}catch(e){s3.remove()}}
+}catch(e){fb(s3)}});
 
 /* 04 Tamamlama: kiriş ızgarası, trapez saclar tek tek serilir, hasır gelir, beton dökülür */
 const s4=document.getElementById('svc3d');
-if(s4){try{const K=kit(s4),{root}=K;
+lazy(s4,()=>{try{const K=kit(s4),{root}=K;
   const LX=8,LZ=4.8,Y=0;K.grid(8,2,-3.2);
   for(const x of[-LX/2,LX/2])for(const z of[-LZ/2,LZ/2]){const c=K.solid(new THREE.BoxGeometry(.3,3.2,.3));c.position.set(x,-1.6-.25,z)}
   for(const z of[-LZ/2,LZ/2]){const m=K.solid(K.iSec(.5,.25,.04,.03,LX+.3));m.rotation.y=Math.PI/2;m.position.set(0,-.25,z)}
@@ -2197,13 +2215,13 @@ if(s4){try{const K=kit(s4),{root}=K;
     const cpos=ease((c-3.6)/2.4);slab.scale.x=Math.max(.001,cpos);slab.position.x=-LX/2+LX*cpos/2;slab.material.opacity=c>3.6?.16:0;se.material.opacity=c>3.6?.9:0;
     if(c>8.4){const f=1-ease((c-8.4)/.5);slab.material.opacity*=f;se.material.opacity*=f;ml.material.opacity*=f}
     root.rotation.y=Math.sin(t*.22)*.16})
-}catch(e){s4.remove()}}
+}catch(e){fb(s4)}});
 }
 
 /* ---------- 2. Türkmen Çorap: kaydırdıkça kurulan, serbest çevrilen 3B model ---------- */
-{
+lazy(document.getElementById('tc3')&&document.getElementById('tc3').closest('.tc3d'),()=>{
 const cv=document.getElementById('tc3');
-if(cv){
+{
   const sec=cv.closest('.tc3d'),steps=[...sec.querySelectorAll('[data-k]')],btn=sec.querySelector('.tc3d-rot');
   const R=mkRenderer(cv),scene=new THREE.Scene();scene.environment=envFor(R);
   const sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(40,80,30);scene.add(sun);
@@ -2239,10 +2257,10 @@ if(cv){
   function prog(){const r=sec.getBoundingClientRect(),h=r.height-innerHeight;return Math.max(0,Math.min(1,-r.top/(h>0?h:1)))}
   let lastP=0;
   function loop(){if(vis){const np=prog();if(!user){const da=(np-lastP)*2.4;const off=cam.position.clone().sub(ctl.target);off.applyAxisAngle(new THREE.Vector3(0,1,0),da);cam.position.copy(ctl.target).add(off)}
-      lastP=np;p=np;apply();if(user&&!free)ctl.autoRotate=false;ctl.update();R.render(scene,cam)}requestAnimationFrame(loop)}
-  onVis(sec,v=>{vis=v;if(v){lastP=prog()}});new ResizeObserver(size).observe(cv);size();requestAnimationFrame(loop);
+      lastP=np;p=np;apply();if(user&&!free)ctl.autoRotate=false;ctl.update();R.render(scene,cam)}}
+  runVis(sec,loop,v=>{vis=v;if(v){lastP=prog()}});new ResizeObserver(size).observe(cv);size();
 }
-}
+});
 
 /* ---------- 3. Özyurtlar & Kullar giriş tagı: kaydırdıkça kurulan 3B model ---------- */
 {
@@ -2255,6 +2273,7 @@ body.insertAdjacentHTML('afterend',`<section class="tc3d tg3d" aria-label="Giri�
 <dl class="tc3d-f"><div><dt>Uzunluk</dt><dd>34,5 m</dd></div><div><dt>Genişlik</dt><dd>6,9 m</dd></div><div><dt>Yükseklik</dt><dd>7,3 m</dd></div><div><dt>Çelik</dt><dd>60 ton</dd></div></dl>
 <button type="button" class="btn tc3d-rot">Modeli çevir</button><small class="tc3d-n">Proje modelinden sadeleştirildi</small></div></section>`);
 const cv=document.getElementById('tg3'),sec=cv.closest('.tc3d'),steps=[...sec.querySelectorAll('[data-k]')],btn=sec.querySelector('.tc3d-rot');
+lazy(sec,()=>{
 const R=mkRenderer(cv),scene=new THREE.Scene();scene.environment=envFor(R);
 const sun=new THREE.DirectionalLight(0xfff1e0,1.6);sun.position.set(-30,60,40);scene.add(sun);
 const cam=new THREE.PerspectiveCamera(34,1,1,1000);
@@ -2289,8 +2308,9 @@ function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;R.setSize(
 function prog(){const r=sec.getBoundingClientRect(),h=r.height-innerHeight;return Math.max(0,Math.min(1,-r.top/(h>0?h:1)))}
 let lastP=0;
 function loop(){if(vis){const np=prog();if(!user){const da=(np-lastP)*2.2;const off=cam.position.clone().sub(ctl.target);off.applyAxisAngle(new THREE.Vector3(0,1,0),da);cam.position.copy(ctl.target).add(off)}
-    lastP=np;p=np;apply();ctl.update();R.render(scene,cam)}requestAnimationFrame(loop)}
-onVis(sec,v=>{vis=v;if(v){lastP=prog()}});new ResizeObserver(size).observe(cv);size();requestAnimationFrame(loop);
+    lastP=np;p=np;apply();ctl.update();R.render(scene,cam)}}
+runVis(sec,loop,v=>{vis=v;if(v){lastP=prog()}});new ResizeObserver(size).observe(cv);size();
+});
 }
 }
 
@@ -2318,7 +2338,7 @@ if(L){let tx=70,ty=40,x=70,y=40,hov=false,run=false;const red=matchMedia('(prefe
  const scan=r=>{(r.querySelectorAll?r:document).querySelectorAll('img,video').forEach(prep);if(r.tagName==='IMG'||r.tagName==='VIDEO')prep(r)};
  scan(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)}))).observe(document.body,{childList:true,subtree:true});
  /* boşta kalınca projelerin ana görsellerini önbelleğe al, sayfaya geçince hazır olsun */
- const warm=()=>{const cn=navigator.connection;if(cn&&(cn.saveData||/2g|3g/.test(cn.effectiveType||'')))return;const urls=[...new Set([...document.querySelectorAll('img[loading="lazy"]')].map(i=>i.currentSrc||i.src).filter(Boolean))].slice(0,36);
+ const warm=()=>{const cn=navigator.connection;if(cn&&(cn.saveData||/2g|3g/.test(cn.effectiveType||'')))return;const urls=[...new Set([...document.querySelectorAll('main:not([hidden]) img[loading="lazy"]')].map(i=>i.currentSrc||i.src).filter(Boolean))].slice(0,6);
    let k=0;const next=()=>{if(k>=urls.length)return;const im=new Image();im.decoding='async';im.onload=im.onerror=()=>setTimeout(next,60);im.src=urls[k++]};for(let j=0;j<3;j++)next()};
  const go=()=>('requestIdleCallback' in window?requestIdleCallback(warm,{timeout:3000}):setTimeout(warm,1500));
  if(document.readyState==='complete')setTimeout(go,800);else addEventListener('load',()=>setTimeout(go,800));
@@ -2356,13 +2376,13 @@ const tr=s=>{const n=N(s);if(!n)return null;if(D[n]!=null)return D[n];for(const[
 window.emT=s=>lang==='en'?(tr(s)??s):s;
 let lang='tr';try{lang=localStorage.getItem('em-lang')||((navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en')}catch(e){}
 const O=new WeakMap(),OUT=new WeakMap(),AT=['placeholder','aria-label','title','alt'];
-const doText=t=>{const p=t.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.tagName))return;
+const doText=t=>{const p=t.parentElement;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.tagName)||p.closest('[data-no-i18n]'))return;
   const v=t.nodeValue;if(OUT.get(t)!==v){O.set(t,v)}const o=O.get(t);
   if(lang==='en'){const e=tr(o);if(e!=null){const lead=o.match(/^\s*/)[0],trail=o.match(/\s*$/)[0];const nv=lead+e+trail;if(v!==nv){OUT.set(t,nv);t.nodeValue=nv}else OUT.set(t,nv)}}
   else if(v!==o){OUT.set(t,o);t.nodeValue=o}};
 const doAttr=el=>{let m=el.__i18n;if(!m)m=el.__i18n={};for(const a of AT){if(!el.hasAttribute(a))continue;const v=el.getAttribute(a);
   if(m[a]==null||(m[a+'_o']!==v))m[a]=v;const o=m[a];const nv=lang==='en'?(tr(o)??o):o;m[a+'_o']=nv;if(v!==nv)el.setAttribute(a,nv)}};
-const walk=root=>{if(root.nodeType===3){doText(root);return}if(root.nodeType!==1)return;if(/^(SCRIPT|STYLE)$/.test(root.tagName))return;
+const walk=root=>{if(root.nodeType===3){doText(root);return}if(root.nodeType!==1)return;if(/^(SCRIPT|STYLE)$/.test(root.tagName)||root.closest('[data-no-i18n]'))return;
   doAttr(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3)doText(n);else doAttr(n)}};
 let busy=false;
 const mo=new MutationObserver(ms=>{if(busy)return;busy=true;try{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')doText(m.target);else if(m.type==='attributes')doAttr(m.target)}}finally{busy=false;mo.takeRecords()}});

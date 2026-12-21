@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Türkmen Çorap · Recep Eroğlu Mimarlık</title>
-<meta name="claude:search" content="Kaydırdıkça açılan interaktif bir çelik yapı sunumu. Üç boyutlu statik model sırasıyla temel plakalarını, kolonları, asma katı, merdiveni, çatı kirişlerini, aşık ve çaprazları ve bağlantı detaylarını öne çıkarır; kenarda her parçanın ne olduğu yazar. Siyah-beyaz, yumuşak renkli, scrollytelling tarzında, Recep Eroğlu Mimarlık logolu bir mimari proje sunumu.">
+<title>Türkmen Çorap · Eroğlu Metal A.Ş.</title>
+<meta name="description" content="Türkmen Çorap çelik binasının kaydırdıkça açılan 3B statik model sunumu. Eroğlu Metal A.Ş.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +17,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2{font-weight:500;letter-spacing:-.025em;line-height:1.05;margin:0}
 p{margin:0}
-.mk{display:inline-block;background:currentColor;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;flex:none}
+.mk{display:inline-block;background:currentColor;-webkit-mask:url(logo.svg) center/contain no-repeat;mask:url(logo.svg) center/contain no-repeat;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -29,7 +31,7 @@ p{margin:0}
 .lb span{border-top:1px solid var(--ink);padding:3px 0 0 6px;margin-left:-2px;width:auto}
 .lb b{font-weight:500}
 header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,36px);font-size:14px}
-header strong{font-weight:600;display:flex;align-items:center;gap:10px}header .mk{width:26px;height:26px}
+header strong{font-weight:600;display:flex;align-items:center;gap:10px}header .mk{width:22px;height:22px}header a.home{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px}header a.home:hover #firm{text-decoration:underline;text-underline-offset:4px}header .hr{display:flex;align-items:center;gap:14px}header .lg{all:unset;cursor:pointer;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:4px 10px}header .lg:focus-visible{outline:2px solid var(--ink)}@media(max-width:560px){header nav{display:none}}
 header nav{color:var(--mute)}
 #bar{position:fixed;top:0;left:0;height:2px;background:var(--ink);width:0;z-index:6}
 #load{position:fixed;inset:0;display:grid;place-items:center;z-index:4;pointer-events:none;transition:opacity .8s}
@@ -38,7 +40,7 @@ header nav{color:var(--mute)}
 <div id="stage"></div>
 <div id="labels"></div>
 <div id="bar"></div>
-<header><strong><span class="mk"></span><span id="firm">Recep Eroğlu Mimarlık</span></strong><nav id="pname"></nav></header>
+<header><strong><a class="home" href="../#projeler" id="home"><span aria-hidden="true">←</span><span class="mk"></span><span id="firm">Eroğlu Metal A.Ş.</span></a></strong><div class="hr"><nav id="pname"></nav><button type="button" class="lg" id="lg" aria-label="Dil / Language">EN</button></div></header>
 <div id="load"><div><span class="mk"></span><p id="lt">Model yükleniyor…</p></div></div>
 
 <style>
@@ -77,15 +79,20 @@ main{position:relative;z-index:2;pointer-events:none}
 <div id="legend"></div>
 <button class="btn" id="free">Sunuma dön</button>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/":"../vendor/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {OrbitControls} from '../vendor/OrbitControls.js';
 {
 // ===== PROJE BİLGİLERİ — yeni sunumda yalnızca bu blok, S dizisi ve model.txt değişir =====
-const P={firma:'Recep Eroğlu Mimarlık',alt:'Mimarlık · Mühendislik · Çelik Yapı',proje:'Türkmen Çorap',tur:'çelik statik model',instagram:'receperoglumimarlik'};
+/* dil: ana sitedeki seçim (em-lang) ya da ?lang= */
+let LANG='tr';try{const q=new URLSearchParams(location.search).get('lang');LANG=q||localStorage.getItem('em-lang')||((navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en')}catch(e){}
+LANG=LANG==='en'?'en':'tr';document.documentElement.lang=LANG;
+const EN={"Türkmen Çorap çelik yapı": "Türkmen Çorap steel structure", "Kolon, kiriş, asma kat ve çatı sisteminden oluşan çelik taşıyıcı sistem. Aşağı kaydırdıkça yapı parça parça açılır ve kenarda her elemanın ne iş gördüğü yazar.": "A steel load-bearing system of columns, beams, a mezzanine and a roof. Scroll down and the structure opens up piece by piece, with each member's role noted alongside.", "bina boyu": "building length", "bina eni": "building width", "mahya kotu": "ridge level", "kolon": "columns", "Taban plakası ve ankrajlar": "Base plates and anchors", "Her kolon, betona ankraj bulonlarıyla bağlanan çelik bir taban plakasına oturur. Kolondan gelen düşey yük ve devrilme etkisi buradan temele aktarılır. Plakalar ±0,00 ile +0,50 arasındadır.": "Each column sits on a steel base plate fixed to the concrete with anchor bolts. Vertical load and overturning from the column pass to the foundation here. The plates sit between ±0.00 and +0.50.", "kolon ayağı": "column bases", "plaka üst kotu": "top of plate", "Taban plakası": "Base plate", "Ankraj bulonları": "Anchor bolts", "Kolonlar": "Columns", "48 kolon, 8 aks boyunca 6 sıra halinde dizilir. Boyuna aks aralığı 6,70 m, enine aralık yaklaşık 5,90 m. Kolonlar çatıyı ve asma katı taşıyarak yükü ayaklara indirir.": "48 columns stand in 6 rows along 8 grid lines. Longitudinal spacing is 6.70 m and transverse spacing about 5.90 m. The columns carry the roof and mezzanine and bring the load down to the bases.", "boyuna aks aralığı": "longitudinal grid spacing", "kolon boyu": "column height", "aks × sıra": "grid lines × rows", "Kolon": "Column", "Aks aralığı 6,70 m": "Grid spacing 6.70 m", "Asma kat ana kirişleri": "Mezzanine main beams", "Ana kirişler +3,90 kotunda kolondan kolona uzanır ve asma katın iskeletini kurar. Tali kirişlerden gelen yükü toplayıp kolonlara verir.": "Main beams span from column to column at +3.90 and form the frame of the mezzanine. They collect the load from the secondary beams and pass it to the columns.", "asma kat kotu": "mezzanine level", "kiriş açıklığı": "beam span", "Ana kiriş": "Main beam", "Kolona bağlantı": "Column connection", "Asma kat tali kirişleri": "Mezzanine secondary beams", "Tali kirişler ana kirişlerin arasına yaklaşık 1,00 m arayla dizilir ve döşemeyi taşır. Boyları 6,38 m; kolon aks aralığını boydan boya geçer.": "Secondary beams run between the main beams at about 1.00 m centres and carry the floor. They are 6.38 m long and span the full column grid.", "kiriş aralığı": "beam spacing", "tali kiriş boyu": "secondary beam length", "Tali kirişler · 1,00 m ara": "Secondary beams · 1.00 m centres", "Döşeme bu kirişlere oturur": "The floor rests on these beams", "Merdiven": "Stair", "Çelik merdiven zeminden asma kata çıkışı sağlar. Basamaklar iki yan limona taşıtılır, limonlar alt uçta zemine, üst uçta asma kat kirişine bağlanır.": "A steel stair leads from the ground floor to the mezzanine. The treads are carried by two stringers, fixed to the floor at the bottom and to a mezzanine beam at the top.", "başlangıç": "start", "varış": "landing", "Limon ve basamaklar": "Stringers and treads", "Asma kat varışı": "Mezzanine landing", "Çatı kirişleri": "Roof rafters", "Beşik çatı, her aksta kolonlara bağlanan eğimli çatı kirişleriyle kurulur. Kirişler saçaktan mahyaya yükselir; çatı yükünü ve rüzgârı kolonlara aktarır.": "The gable roof is built from sloping rafters connected to the columns on every grid line. They rise from eaves to ridge and carry roof and wind loads to the columns.", "saçak kotu": "eaves level", "çatı aksı": "roof grid lines", "Mahya +9,05": "Ridge +9.05", "Saçak ≈ +6,60": "Eaves ≈ +6.60", "Aşıklar ve çaprazlar": "Purlins and bracing", "Aşıklar çatı kirişlerinin üzerinde boyuna yönde uzanır ve çatı kaplamasını taşır. Çaprazlar çatı ve duvar düzleminde yapıyı rüzgâr ve yatay yüklere karşı sabitler.": "Purlins run lengthwise over the rafters and carry the roof cladding. Bracing in the roof and wall planes stabilises the structure against wind and lateral loads.", "aşık açıklığı": "purlin span", "çatı stabilite çaprazı": "roof stability bracing", "Aşık": "Purlin", "Stabilite çaprazı": "Stability bracing", "Bağlantı detayları": "Connection details", "Modelde 25.000’i aşan küçük parça var: alın levhaları, guse levhaları, cıvata ve somunlar. Kolon–kiriş birleşimi gibi düğümler yükün bir elemandan ötekine güvenle geçtiği yerlerdir.": "The model holds more than 25,000 small parts: end plates, gusset plates, bolts and nuts. Joints such as the column–beam connection are where load passes safely from one member to the next.", "bağlantı parçası": "connection parts", "M-cıvata": "M bolts", "alın levhası birleşimi": "end-plate joint", "Kolon–çatı kirişi birleşimi": "Column–rafter joint", "Asma kat kirişi bağlantısı": "Mezzanine beam connection", "Katman katman": "Layer by layer", "Taşıyıcı sistemin bütün katmanları ayrık halde: temel ve kolonlar en altta, üstünde asma kat, en üstte çatı kirişleri, aşıklar ve çaprazlar.": "Every layer of the structure pulled apart: foundation and columns at the bottom, the mezzanine above, and rafters, purlins and bracing on top.", "eleman grubu": "member groups", "üçgenli model": "triangle model", "Bütün sistem": "The whole system", "Modeli kendiniz döndürüp yakınlaştırabilirsiniz. Sağdaki listeden bir gruba tıklarsanız sunum o bölüme gider.": "You can rotate and zoom the model yourself. Click a group in the list on the right to jump to that part of the presentation.", "Temel ve taban plakaları": "Foundation and base plates", "Aşıklar": "Purlins", "Çaprazlar": "Bracing", "Tüm sistem": "Whole system", "Aşağı kaydırın ↓": "Scroll down ↓", "Serbest incele": "Explore freely", "Başa dön": "Back to top", "Sunuma dön": "Back to presentation", "Model yükleniyor…": "Loading model…", "Model yüklenemedi.": "The model could not be loaded.", "çelik statik model": "steel structural model", "Demir Çelik Satışı · Çelik Proje ve Uygulama": "Steel Supply · Steel Design & Construction", "Eroğlu Metal ana sayfa": "Eroğlu Metal home", "Projelere dön": "Back to projects"};
+const t=s=>LANG==='en'?(EN[s]??(/\d/.test(s)?s.replace(/[.,]/g,c=>c==='.'?',':'.'):s)):s;
+const P={firma:'Eroğlu Metal A.Ş.',alt:t('Demir Çelik Satışı · Çelik Proje ve Uygulama'),proje:'Türkmen Çorap',tur:t('çelik statik model')};
 const C={temel:['Temel ve taban plakaları','#c9b8a6'],kolon:['Kolonlar','#8fa8c8'],asmakat_ana:['Asma kat ana kirişleri','#9cc3b0'],asmakat_tali:['Asma kat tali kirişleri','#bcd8a8'],merdiven:['Merdiven','#e0b8a0'],cati_kirisi:['Çatı kirişleri','#b9a9d6'],asik:['Aşıklar','#d8c98f'],capraz:['Çaprazlar','#e3a9b4'],baglanti:['Bağlantı detayları','#7c7c7c']};
 const ALL=Object.keys(C);
 // sections: on = highlighted categories, cam = [position, target], ex = explode, labels = [[x,y,z],'text']
@@ -102,10 +109,13 @@ const S=[
 {on:ALL,ex:1,cam:[[72,44,66],[0,10.5,0]],h:'Katman katman',p:'Taşıyıcı sistemin bütün katmanları ayrık halde: temel ve kolonlar en altta, üstünde asma kat, en üstte çatı kirişleri, aşıklar ve çaprazlar.',f:[['9','eleman grubu'],['1,1 M','üçgenli model']]},
 {on:ALL,end:1,cam:[[-50,26,60],[0,3.8,0]],h:'Bütün sistem',p:'Modeli kendiniz döndürüp yakınlaştırabilirsiniz. Sağdaki listeden bir gruba tıklarsanız sunum o bölüme gider.',f:[]}
 ];
+if(LANG==='en'){S.forEach(s=>{s.h=t(s.h);s.p=t(s.p);s.f=s.f.map(([a,b])=>[t(a),t(b)]);if(s.L)s.L=s.L.map(([p,x])=>[p,t(x)])});for(const k in C)C[k][0]=t(C[k][0])}
 const $=s=>document.querySelector(s);
 $('#pname').textContent=P.proje+' · '+P.tur;$('#firm').textContent=P.firma;document.title=P.proje+' · '+P.firma;
+$('#home').title=t('Projelere dön');$('#lg').textContent=LANG==='en'?'TR':'EN';$('#lg').onclick=()=>{try{localStorage.setItem('em-lang',LANG==='en'?'tr':'en')}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');location.replace(u)};
+$('#free').textContent=t('Sunuma dön');$('#lt').textContent=t('Model yükleniyor…');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-$('#main').innerHTML=S.map((s,i)=>`<section class="sec${s.hero?' hero':''}" id="s${i}"><div class="box">${s.hero?`<div class="brand"><span class="mk"></span><div><b>${P.firma}</b><small>${P.alt}</small></div></div><h1>${s.h}</h1>`:`<div class="k">${s.on.length<ALL.length?s.on.map(c=>`<i style="background:${C[c][1]}"></i>`).join('')+C[s.on[0]][0]:'Tüm sistem'}</div><h2>${s.h}</h2>`}<p>${s.p}</p>${s.f.length?`<div class="figs">${s.f.map(f=>`<div><b>${f[0]}</b><small>${f[1]}</small></div>`).join('')}</div>`:''}${s.hero?'<div class="hint">Aşağı kaydırın ↓</div>':''}${s.end?`<button class="btn" id="go">Serbest incele</button><a class="btn o" href="#s0">Başa dön</a><div class="foot"><div class="brand" style="margin:0 0 10px"><span class="mk" style="width:34px;height:34px"></span><div><b style="font-size:16px">${P.firma}</b><small>${P.alt}</small></div></div>Instagram: <a href="https://instagram.com/${P.instagram}">@${P.instagram}</a></div>`:''}</div></section>`).join('');
+$('#main').innerHTML=S.map((s,i)=>`<section class="sec${s.hero?' hero':''}" id="s${i}"><div class="box">${s.hero?`<div class="brand"><span class="mk"></span><div><b>${P.firma}</b><small>${P.alt}</small></div></div><h1>${s.h}</h1>`:`<div class="k">${s.on.length<ALL.length?s.on.map(c=>`<i style="background:${C[c][1]}"></i>`).join('')+C[s.on[0]][0]:t('Tüm sistem')}</div><h2>${s.h}</h2>`}<p>${s.p}</p>${s.f.length?`<div class="figs">${s.f.map(f=>`<div><b>${f[0]}</b><small>${f[1]}</small></div>`).join('')}</div>`:''}${s.hero?'<div class="hint">'+t('Aşağı kaydırın ↓')+'</div>':''}${s.end?`<button class="btn" id="go">${t('Serbest incele')}</button><a class="btn o" href="#s0">${t('Başa dön')}</a><div class="foot"><div class="brand" style="margin:0 0 10px"><span class="mk" style="width:34px;height:34px"></span><div><b style="font-size:16px">${P.firma}</b><small>${P.alt}</small></div></div><a href="../#projeler">eroglumetalas.com</a> · <a href="../#iletisim">${LANG==='en'?'Contact':'İletişim'}</a></div>`:''}</div></section>`).join('');
 $('#legend').innerHTML=ALL.map(c=>`<button data-c="${c}">${C[c][0]}<i style="background:${C[c][1]}"></i></button>`).join('');
 $('#legend').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=S.findIndex(s=>s.on[0]===b.dataset.c&&s.on.length<ALL.length);if(i>=0)document.getElementById('s'+i).scrollIntoView()};
 // labels
@@ -131,15 +141,17 @@ function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h);cam.aspect=w/h;
 addEventListener('resize',size);size();
 
 const ld=new GLTFLoader();ld.setMeshoptDecoder(MeshoptDecoder);
-(async()=>{try{const r=await fetch('model.txt');const tot=+r.headers.get('content-length')||0;const rd=r.body.getReader();const ch=[];let n=0;
- for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('#lt').textContent=`Model yükleniyor… ${(n*0.75/1048576).toFixed(1)} / 7,8 MB`}
- const txt=new TextDecoder().decode(await new Blob(ch).arrayBuffer());const bin=Uint8Array.from(atob(txt),c=>c.charCodeAt(0));
- ld.parse(bin.buffer,'',g=>{
+/* model ikili GLB olarak iner (base64 çözme yok, ana iş parçacığı donmaz) */
+(async()=>{try{const r=await fetch('model.glb');if(!r.ok)throw 0;const tot=+r.headers.get('content-length')||8160204;const nf=x=>x.toLocaleString(LANG==='en'?'en-US':'tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});let buf;
+ if(r.body&&r.body.getReader){const rd=r.body.getReader();const ch=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('#lt').textContent=`${t('Model yükleniyor…')} ${nf(n/1048576)} / ${nf(tot/1048576)} MB`}
+  buf=await new Blob(ch).arrayBuffer()}else buf=await r.arrayBuffer();
+ ld.parse(buf,'',g=>{
  g.scene.traverse(o=>{if(o.isMesh){const n=o.name||o.parent.name;const k=ALL.find(c=>n.startsWith(c))||'baglanti';
   o.material=new THREE.MeshStandardMaterial({color:new THREE.Color(C[k][1]),roughness:.55,metalness:.15,transparent:true,side:THREE.DoubleSide});
   (M[k]=M[k]||[]).push(o);o.userData={k,a:1,c:o.material.color.clone(),y0:o.position.y}}});
  scene.add(g.scene);ready=true;$('#load').style.opacity=0;
-},()=>{$('#lt').textContent='Model yüklenemedi.'})}catch(e){$('#lt').textContent='Model yüklenemedi.'}})();
+},()=>{$('#lt').textContent=t('Model yüklenemedi.')})}catch(e){$('#lt').textContent=t('Model yüklenemedi.')}})();
 
 // scroll state
 let free=false;
