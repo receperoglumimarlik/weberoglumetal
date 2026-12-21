@@ -47,7 +47,7 @@ nav .in{display:flex;align-items:center;gap:28px}
 .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 
 /* hero */
-.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;color:#fff;background:#111 url(img/hero.webp) center 40%/cover no-repeat;padding:120px max(5vw,16px) clamp(48px,8vw,110px)}
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;color:#fff;background:#111;padding:120px max(5vw,16px) clamp(48px,8vw,110px)}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.25) 65%),linear-gradient(0deg,rgba(0,0,0,.55),transparent 55%)}
 .hero .in{position:relative;width:100%}
 .hero p{font-size:clamp(18px,2vw,22px);margin-top:16px;opacity:.92}
@@ -973,6 +973,45 @@ img.in,video.in{animation:fiIn .7s cubic-bezier(.2,.7,.2,1) both}
 .lang-t b{font-weight:500;opacity:.45;transition:opacity .2s}.lang-t b.on{opacity:1;font-weight:700}.lang-t i{font-style:normal;opacity:.3}
 nav .cartbtn{min-height:36px;height:36px;gap:6px;padding:0 10px;font-size:13px;box-sizing:border-box}nav .cartbtn svg{width:16px;height:16px}nav .cartbtn em{min-width:18px;height:18px;border-radius:9px;font-size:11px;padding:0 5px}nav .lang-t{height:36px;box-sizing:border-box}
 .lt-m{display:none}@media(max-width:640px){.lt-m{display:none!important}nav .lang-t:not(.lt-m){display:inline-flex;margin-left:auto;padding:0 10px;font-size:12px;gap:2px;align-self:center}nav .cartbtn{margin-left:8px!important;padding:0 9px!important}nav .in{column-gap:0!important}nav .lang-t:not(.lt-m){padding:0 9px}}@media(max-width:380px){nav .logo{zoom:.86}}
+/* ===== denetim düzeltmeleri 21 Aralık ===== */
+/* hero: ilk slayt ilk karede görünür, başlık her fotoğrafta okunur */
+@media(min-width:900px){
+ .hero-s i:nth-child(1){animation-delay:-1.68s}.hero-s i:nth-child(2){animation-delay:5.32s}.hero-s i:nth-child(3){animation-delay:12.32s}.hero-s i:nth-child(4){animation-delay:19.32s}
+}
+.hero h1 span{background:linear-gradient(100deg,#fff 0%,#ececef 55%,#d6d6db 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 18px rgba(0,0,0,.45))}
+@media(max-width:899px){
+ .hero::before{background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.52) 50%,rgba(0,0,0,.32) 100%),linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.12) 30%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.9) 100%)}
+}
+.stats small{white-space:nowrap}
+@media(min-width:641px) and (max-width:1100px){.stats div{display:flex;flex-direction:column;justify-content:space-between}.stats dd small{display:block;font-size:13px;margin-top:2px}}
+/* WhatsApp düğmesi hero istatistiklerinin ve projeler başlığının üstüne binmez */
+@media(max-width:899px){.hero .stats{margin-bottom:76px}.pp-top.pp3d{padding-bottom:84px}}
+/* tablet: logo tek satır */
+nav .logo{white-space:nowrap;flex:none}
+/* malzeme sekmeleri: sağda devamı olduğunu belli eden yumuşak geçiş */
+@media(max-width:899px){.cats{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+/* sepet: PDF düğmesi tam genişlik, iki satıra kırılmaz */
+#cart-pr{white-space:nowrap}
+@media(max-width:640px){#cart-pr{flex:1 1 100%}}
+/* bölüm 3 ve 4: açık fon görselleri üzerinde metin kontrastı */
+@media(min-width:900px){
+ .svc.svc-l .bg-svc.side::after{background:linear-gradient(180deg,#f2f2f4 0%,rgba(242,242,244,0) 18%),linear-gradient(90deg,#f2f2f4 0%,rgba(242,242,244,.75) 35%,rgba(242,242,244,.5) 70%),linear-gradient(0deg,#f2f2f4 0%,rgba(242,242,244,0) 30%)!important}
+ .bg-seal.side::after{background:linear-gradient(90deg,rgba(17,17,17,.96) 0%,rgba(17,17,17,.84) 45%,rgba(17,17,17,.18) 82%)}
+}
+@media(max-width:899px){.bg-seal.side::after{background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.86) 60%)}}
+/* iletişim: sabit kart menünün altında başlar, kısa ekranlarda kesilmez */
+@media(min-width:821px){
+ .ct-stage{padding-top:calc(var(--navh,56px) + 14px)}
+ .ct-card{max-height:100%;overflow-y:auto;scrollbar-width:none;gap:14px}
+ .ct-card::-webkit-scrollbar{display:none}
+ .ct-card h3{font-size:clamp(24px,2.4vw,34px)}
+}
+@media(min-width:821px) and (max-height:820px){.ct-steps li{padding-block:2px}.ct-tel{gap:10px;padding-top:12px}.ct-card{gap:10px}}
+/* foto görüntüleyici: tam opak, menü ve WhatsApp arkada görünmez */
+.lb{background:#050505;z-index:90}
+body.lb-open nav,body.lb-open .wa,body.lb-open .cbar{visibility:hidden}
+/* marka videosu başlığı menüye yapışmaz */
+.br-one{padding-top:clamp(84px,10vw,140px)}
 </style>
 <script>window.TH=s=>/^img\/[^/]+\.webp$/.test(s)?s.replace('img/','img/t/'):s;</script>
 </head>
@@ -1002,7 +1041,7 @@ nav .cartbtn{min-height:36px;height:36px;gap:6px;padding:0 10px;font-size:13px;b
 <main data-view="home">
 <header class="hero" id="top">
   <div class="hero-s" aria-hidden="true"><i style="background-image:url(img/hx-2.webp)"></i><i style="background-image:url(img/hx-6.webp)"></i><i style="background-image:url(img/hx-3.webp)"></i><i style="background-image:url(img/hx-1.webp)"></i></div>
-  <video class="hero-v" data-src="vid/hero.mp4" poster="img/s-proje.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <video class="hero-v" data-src="vid/hero.mp4" poster="img/hero-m-poster.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
   <div class="in">
     <p class="lab hero-lab">Demir Çelik Satışı · Çelik Proje ve Uygulama</p>
     <h1>Çeliği ölçüsünde satıyor, <span>yapısını kuruyoruz.</span></h1>
@@ -1100,7 +1139,7 @@ nav .cartbtn{min-height:36px;height:36px;gap:6px;padding:0 10px;font-size:13px;b
 
 <section class="br-one" aria-label="Eroğlu Metal marka">
   <div class="br-tx"><p class="lab rv">Eroğlu Metal</p><h2 class="rv">Logomuz da çelikten.</h2></div>
-  <figure class="br-vf rv"><video src="vid/br-1.mp4" poster="img/br/v1.webp" muted loop playsinline preload="none"></video></figure>
+  <figure class="br-vf rv"><video src="vid/br-1.mp4" poster="img/br/v1.webp" muted loop playsinline preload="metadata"></video></figure>
 </section>
 <section class="band" id="isler">
   <div class="in">
@@ -1385,8 +1424,8 @@ addEventListener('hashchange',route);route();
 const lb=$('#lb'),lbi=$('#lb-img');let cs=0,ci=0,back=null;
 const show=()=>{const it=SETS[cs][ci];lbi.src=it.src;lbi.alt=it.a;$('#lb-cap').textContent=it.a;$('#lb-n').textContent=`${it.t} · ${ci+1} / ${SETS[cs].length}`};
 const step=d=>{ci=(ci+d+SETS[cs].length)%SETS[cs].length;show()};
-const close=()=>{lb.classList.remove('on');document.body.style.overflow='';if(back)back.focus()};
-$('#works').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;cs=+b.dataset.s;ci=+b.dataset.i;back=b;show();lb.classList.add('on');document.body.style.overflow='hidden';$('#lb-x').focus()});
+const close=()=>{lb.classList.remove('on');document.body.classList.remove('lb-open');document.body.style.overflow='';if(back)back.focus()};
+$('#works').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;cs=+b.dataset.s;ci=+b.dataset.i;back=b;show();lb.classList.add('on');document.body.classList.add('lb-open');document.body.style.overflow='hidden';$('#lb-x').focus()});
 $('#lb-x').addEventListener('click',close);$('#lb-p').addEventListener('click',()=>step(-1));$('#lb-nx').addEventListener('click',()=>step(1));
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-fig'))close()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
@@ -1401,8 +1440,8 @@ const G={
 };
 document.querySelectorAll('[data-gal]').forEach(row=>{const L=G[row.dataset.gal];const k=SETS.push(L.map(([src,a])=>({src,a,t:'Sahadan'})))-1;
   const one=L.map(([src,a,c],i)=>`<button type="button" class="${c}" data-s="${k}" data-i="${i}" aria-label="${esc(a)}"><img src="${TH(src)}" alt="${esc(a)}" loading="lazy" decoding="async"></button>`).join('');
-  row.innerHTML=one+one.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')});
-document.addEventListener('click',e=>{const b=e.target.closest('.gal [data-s]');if(!b)return;cs=+b.dataset.s;ci=+b.dataset.i;back=b;show();lb.classList.add('on');document.body.style.overflow='hidden';$('#lb-x').focus()});
+  row.innerHTML=one+one.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ').replace(/ alt="[^"]*"/g,' alt=""')});
+document.addEventListener('click',e=>{const b=e.target.closest('.gal [data-s]');if(!b)return;cs=+b.dataset.s;ci=+b.dataset.i;back=b.getAttribute('aria-hidden')?b.parentElement.querySelector(`[data-s="${cs}"][data-i="${ci}"]:not([aria-hidden])`)||b:b;show();lb.classList.add('on');document.body.classList.add('lb-open');document.body.style.overflow='hidden';$('#lb-x').focus()});
 }
 let tx=0;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1)});
 
@@ -2256,7 +2295,7 @@ onVis(sec,v=>{vis=v;if(v){lastP=prog()}});new ResizeObserver(size).observe(cv);s
 }
 
 </script>
-<script>{const v=document.querySelector('.hero-v');if(v&&!matchMedia('(min-width:900px)').matches){v.src=v.dataset.src;v.play&&v.play().catch(()=>{})}}</script>
+<script>{const v=document.querySelector('.hero-v'),mq=matchMedia('(min-width:900px)');if(v){const f=()=>{if(mq.matches){v.pause()}else{if(!v.getAttribute('src'))v.src=v.dataset.src;const p=v.play&&v.play();p&&p.catch(()=>{})}};f();mq.addEventListener?mq.addEventListener('change',f):mq.addListener(f)}}</script>
 <script>{const sec=document.querySelector('.mz-calc'),L=sec&&sec.querySelector('.krom-l');
 if(L){let tx=70,ty=40,x=70,y=40,hov=false,run=false;const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const fromScroll=()=>{const r=sec.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));tx=38+p*58;ty=12+p*76};
@@ -2353,7 +2392,7 @@ mo.observe(document.body,{childList:true,subtree:true,characterData:true,attribu
  if('IntersectionObserver' in window)new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(sec);
  addEventListener('scroll',f,{passive:true});f()}
  const vs=[...document.querySelectorAll('.br-row video,.br-vf video')];
- if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';const pr=v.play();pr&&pr.catch(()=>{})}else v.pause()}),{threshold:.35});vs.forEach(v=>io.observe(v))}
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';const pr=v.play();pr&&pr.catch(()=>{})}else v.pause()}),{threshold:.15});vs.forEach(v=>io.observe(v))}
 })();
 </script>
 </body>
