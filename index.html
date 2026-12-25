@@ -1121,6 +1121,7 @@ body.lb-open nav,body.lb-open .wa,body.lb-open .cbar{visibility:hidden}
 /* proje filtresi */
 .pj-f{position:sticky;top:var(--navh,56px);z-index:15;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px max(5vw,16px);background:rgba(10,10,12,.86);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.08)}
 .pj-f::-webkit-scrollbar{display:none}
+#pj-f{display:none!important}
 .pj-f button{flex:none;min-height:36px;padding:0 15px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#d2d2d7;font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .pj-f button:hover{color:#fff;border-color:rgba(255,255,255,.4)}
 .pj-f button[aria-pressed="true"]{background:#fff;color:#1d1d1f;border-color:#fff}
@@ -1408,7 +1409,7 @@ body.lb-open nav,body.lb-open .wa,body.lb-open .cbar{visibility:hidden}
       <div class="f full">
         <label>Talep Türü</label>
         <div class="seg">
-          <label><input type="radio" name="tur" id="tur-u" value="u" checked>Çelik proje ve uygulama</label>
+          <label><input type="radio" name="tur" id="tur-u" value="u" checked>Çelik Proje ve Uygulama</label>
           <label><input type="radio" name="tur" id="tur-m" value="m">Malzeme Siparişi</label>
         </div>
       </div>
